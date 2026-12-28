@@ -29,10 +29,22 @@ spec:
     - component:inventory  
 ---
 apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: inventory-db
+  description: stores inventory details
+spec:
+  type: database
+  owner: ecommerce
+  system: purchasing
+---
+apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
   name: inventory
 spec:
+  dependsOn:
+    - resource:inventory-db
   system: purchasing
   type: service
   lifecycle: production
